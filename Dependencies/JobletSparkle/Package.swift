@@ -16,7 +16,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/sparkle-project/Sparkle",
-            from: "2.10.1"
+            from: "2.11.0"
         ),
     ],
     targets: [

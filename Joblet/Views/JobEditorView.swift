@@ -36,7 +36,7 @@ struct JobEditorView: View {
         guard let job = currentEditing else {
             return "This job was not found. Close this window and refresh the list."
         }
-        guard job.isManaged && job.canEdit else {
+        guard job.isManaged, job.canEdit else {
             return "The current settings cannot be edited. Close this window and review the job."
         }
         if job.runtime.phase == .running {

@@ -45,9 +45,9 @@ struct JobletMCPMain {
             // would deadlock the first request.
             let count = readBuffer.withUnsafeMutableBytes { memory -> Int in
                 #if canImport(Darwin)
-                    return Darwin.read(STDIN_FILENO, memory.baseAddress, memory.count)
+                    Darwin.read(STDIN_FILENO, memory.baseAddress, memory.count)
                 #else
-                    return Glibc.read(STDIN_FILENO, memory.baseAddress, memory.count)
+                    Glibc.read(STDIN_FILENO, memory.baseAddress, memory.count)
                 #endif
             }
             if count < 0 {
